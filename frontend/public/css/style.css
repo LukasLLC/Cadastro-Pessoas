@@ -1,0 +1,584 @@
+:root {
+  --cor-fundo: #f4f6fa;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1f2933;
+  --cor-texto-suave: #52606d;
+  --cor-primaria: #1a5fb4;
+  --cor-primaria-escura: #154a8a;
+  --cor-perigo: #b3261e;
+  --cor-borda: #d5dbe3;
+  --cor-sucesso-fundo: #e6f4ea;
+  --cor-sucesso-texto: #1e6b34;
+  --cor-erro-fundo: #fdecea;
+  --cor-erro-texto: #8c1d18;
+  --cor-info-fundo: #e8f0fe;
+  --cor-info-texto: #174ea6;
+  --raio: 10px;
+  --sombra: 0 1px 2px rgba(15, 23, 42, 0.08), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+}
+
+.topo {
+  background: linear-gradient(135deg, var(--cor-primaria), #3584e4);
+  color: #ffffff;
+  padding: 2rem 1.5rem 3.5rem;
+}
+
+.topo h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+}
+
+.topo p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.conteudo {
+  max-width: 1040px;
+  margin: -1.5rem auto 3rem;
+  padding: 0 1.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.cartao {
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 1.5rem;
+}
+
+.cartao h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.2rem;
+}
+
+.grade {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo input {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.campo input:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.18);
+}
+
+.campo input.campo-invalido {
+  border-color: var(--cor-perigo);
+}
+
+.erro-campo {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--cor-perigo);
+}
+
+.acoes-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.botao-primario {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  background: var(--cor-primaria);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.botao-primario:hover {
+  background: var(--cor-primaria-escura);
+}
+
+.botao-primario:disabled {
+  background: var(--cor-primaria-escura);
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.botao-secundario {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--cor-borda);
+  background: transparent;
+  color: var(--cor-texto);
+}
+
+.botao-secundario:hover {
+  background: var(--cor-fundo);
+}
+
+.mensagem {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.mensagem--sucesso {
+  background: var(--cor-sucesso-fundo);
+  color: var(--cor-sucesso-texto);
+}
+
+.mensagem--erro {
+  background: var(--cor-erro-fundo);
+  color: var(--cor-erro-texto);
+}
+
+.mensagem--info {
+  background: var(--cor-info-fundo);
+  color: var(--cor-info-texto);
+}
+
+.tabela-rolagem {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+thead th {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 2px solid var(--cor-borda);
+  color: var(--cor-texto-suave);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--cor-borda);
+  vertical-align: middle;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+.grupo-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.botao-acao {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--cor-borda);
+  background: #ffffff;
+  color: var(--cor-primaria);
+  font-size: 0.85rem;
+}
+
+.botao-acao:hover {
+  background: var(--cor-info-fundo);
+}
+
+.botao-acao--perigo {
+  color: var(--cor-perigo);
+}
+
+.botao-acao--perigo:hover {
+  background: var(--cor-erro-fundo);
+}
+
+.tabela-carregando {
+  padding: 1.5rem;
+  color: var(--cor-texto-suave);
+  text-align: center;
+}
+
+.estado-vazio {
+  margin: 1.25rem 0 0;
+  color: var(--cor-texto-suave);
+  text-align: center;
+}
+
+.contador {
+  margin: 1rem 0 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+}
+
+.rodape {
+  padding: 0 1.5rem 2.5rem;
+  color: var(--cor-texto-suave);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* =========================================================
+   Melhorias da interface
+   ========================================================= */
+
+/* Topo: título à esquerda e total de pessoas à direita */
+.topo-conteudo {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.resumo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120px;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--raio);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.resumo-numero {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.resumo-texto {
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
+
+/* Cabeçalho dos cartões (título + dica ou busca) */
+.cabecalho-cartao {
+  margin-bottom: 1.25rem;
+}
+
+.cabecalho-cartao h2 {
+  margin: 0;
+}
+
+.dica {
+  margin: 0.2rem 0 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+}
+
+.cabecalho-listagem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Cartão do formulário fica com borda colorida no modo edição */
+.cartao {
+  border-top: 4px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.cartao--editando {
+  border-top-color: #e5a50a;
+}
+
+.cartao--editando h2::before {
+  content: "✎ ";
+}
+
+/* Campo de busca */
+.busca {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  max-width: 420px;
+}
+
+.busca input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.75rem 0.55rem 2.1rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  /* lupa desenhada com SVG, sem imagem externa */
+  background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2352606d' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.5' y2='16.5'/%3E%3C/svg%3E") no-repeat 0.75rem center;
+}
+
+.busca input:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  box-shadow: 0 0 0 3px rgba(26, 95, 180, 0.18);
+}
+
+/* Texto que só leitores de tela enxergam */
+.rotulo-escondido {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Tabela: linhas alternadas, avatar e CPF alinhado */
+tbody tr:nth-child(even) {
+  background: #fafbfd;
+}
+
+.celula-nome {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 500;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--cor-info-fundo);
+  color: var(--cor-primaria);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.texto-cpf {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  white-space: nowrap;
+}
+
+.botao-secundario:disabled {
+  opacity: 0.6;
+}
+
+/* Títulos da tabela que ordenam ao clicar */
+.botao-ordenar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.botao-ordenar:hover {
+  color: var(--cor-primaria);
+}
+
+.botao-ordenar:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+th[aria-sort] .botao-ordenar {
+  color: var(--cor-primaria);
+}
+
+.seta {
+  font-size: 0.65rem;
+}
+
+/* Quadro "Últimos cadastrados" */
+.ultimos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  background: var(--cor-fundo);
+  font-size: 0.88rem;
+}
+
+.ultimos-titulo {
+  color: var(--cor-texto-suave);
+  font-weight: 600;
+}
+
+.ultimos-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ultimos-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.selo-novo {
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--cor-sucesso-fundo);
+  color: var(--cor-sucesso-texto);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* =========================================================
+   Celular: a tabela vira uma lista de cartões
+   ========================================================= */
+@media (max-width: 700px) {
+  .topo {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  .conteudo {
+    margin-top: -1rem;
+    padding: 0 1rem;
+  }
+
+  .cartao {
+    padding: 1.15rem;
+  }
+
+  .busca {
+    max-width: none;
+    width: 100%;
+  }
+
+  .acoes-formulario button {
+    flex: 1;
+  }
+
+  /* No celular os títulos viram uma fileira de botões "ordenar" acima dos cartões */
+  thead,
+  thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  thead {
+    margin-bottom: 0.75rem;
+  }
+
+  thead th {
+    padding: 0;
+    border: none;
+  }
+
+  thead th:last-child {
+    display: none;
+  }
+
+  thead .botao-ordenar {
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 999px;
+    background: #ffffff;
+  }
+
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+    width: 100%;
+  }
+
+  tbody tr {
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background: #ffffff;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #ffffff;
+  }
+
+  tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.85rem;
+    border-bottom: 1px solid #eef1f5;
+    text-align: right;
+  }
+
+  tbody td:last-child {
+    border-bottom: none;
+  }
+
+  /* o rótulo vem do atributo data-label colocado pelo tabela.js */
+  tbody td::before {
+    content: attr(data-label);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--cor-texto-suave);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .tabela-carregando::before {
+    content: none;
+  }
+}
